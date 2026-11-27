@@ -316,6 +316,84 @@
     "unblock": "Suggest again",
     "unblockLabel": "Suggest {{title}} again"
   },
+  "tutorial": {
+    "open": "Show the tutorial",
+    "progress": "Step {{current}} of {{total}}",
+    "next": "Next",
+    "back": "Back",
+    "finish": "Finish",
+    "skip": "Skip",
+    "close": "Close",
+    "steps": {
+      "welcome": {
+        "title": "Let me show you the app",
+        "body": "In a couple of minutes you'll see everything you can do. You can skip it and see it again whenever you like with the ? button at the top."
+      },
+      "house": {
+        "title": "Your home",
+        "body": "This shows which home you're in. If you have several, such as a holiday home, switch between them here. To share it with your family, invite them in Settings → Homes."
+      },
+      "search": {
+        "title": "Find what you have",
+        "body": "Type any product: it finds it even without accents or with a typo."
+      },
+      "zones": {
+        "title": "Fridge, freezer and pantry",
+        "body": "Filter by where things are. “Leftovers” shows the containers with what was left over from cooking."
+      },
+      "views": {
+        "title": "List or cards",
+        "body": "Choose here to see your products as a list or as cards with photos, and how to sort them: by date, name or category.",
+        "bodyEmpty": "Once you have products, a bar appears here to see them as a list or as cards with photos, and to sort them by date, name or category."
+      },
+      "product": {
+        "title": "Each product",
+        "body": "You'll see how much is left and its date, in colors: red if it has expired, amber if it needs checking or expires soon. Tap −1 when you use something: what expires first goes first. Tap the product to open, move or freeze it, change dates or take a photo."
+      },
+      "add": {
+        "title": "Adding",
+        "body": "With ＋ you add by hand, by scanning the barcode or by taking a photo of your shopping receipt. The expiry date can also be read with the camera."
+      },
+      "undo": {
+        "title": "Everything can be undone",
+        "body": "After each change, a message with “Undo” appears for a few seconds. Offline you can look at everything, but not change anything."
+      },
+      "alerts": {
+        "title": "Alerts",
+        "body": "What has expired, what needs checking, what expires soon and what is open. In Settings → Alerts and notifications you can get a daily alert on your phone (on iPhone, with the app added to the home screen)."
+      },
+      "shopping": {
+        "title": "Shopping list",
+        "body": "Shared with your home, instantly. Add what you need, with the quantity if you like: as you type, it suggests your products."
+      },
+      "shoppingTab": {
+        "title": "What is left to buy",
+        "body": "The number is what is still to buy. Tap a row to tick it. When something runs out, the app offers to add it, and a receipt ticks off what you bought."
+      },
+      "recipes": {
+        "title": "Recipes with what you have",
+        "body": "Choose which recipes you want: empty the fridge, balanced or free inspiration. Pick the type of dish if you like, and tap Suggest."
+      },
+      "recipeActions": {
+        "title": "Favorites and “I cooked this”",
+        "body": "The heart takes you to your favorite recipes. On each recipe you can add what is missing to the list and, when you cook it, subtract what you used and keep the leftovers in a container."
+      },
+      "settings": {
+        "title": "Settings",
+        "body": "Your homes and invitations, alerts, recipe preferences, the storage guide, the activity history and your data."
+      },
+      "end": {
+        "title": "All set!",
+        "body": "Show the tutorial again whenever you like with this button. It starts with the screen you are on."
+      }
+    },
+    "example": {
+      "name": "Semi-skimmed milk",
+      "quantity": "2 cartons + 1 open (60%)",
+      "date": "Soon · in 2 days",
+      "minusOne": "−1"
+    }
+  },
   "shelfLife": {
     "chip": "Guide: {{period}}",
     "chipHint": "Tap to use it as the reminder date.",

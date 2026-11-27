@@ -20,6 +20,7 @@ import { zoneKinds, type Category, type ZoneKind } from '../domain/types'
 import { useOffline } from '../lib/connectivity'
 import { supabase } from '../lib/supabase'
 import { usePersistedState } from '../lib/persistedState'
+import { HelpButton } from '../tutorial/HelpButton'
 import { ConsumeAmountSheet } from './product/sheets'
 
 const zoneFilters = ['all', ...zoneKinds] as const
@@ -283,14 +284,17 @@ export function InventoryPage() {
       title={house?.name ?? t('app.name')}
       heading={<HouseSwitcher />}
       action={
-        <Link to="/settings" aria-label={t('settings.open')} className={topBarIcon}>
-          <GearIcon />
-        </Link>
+        <>
+          <HelpButton />
+          <Link to="/settings" aria-label={t('settings.open')} className={topBarIcon}>
+            <GearIcon />
+          </Link>
+        </>
       }
       main={renderList()}
     >
       <div className="flex flex-col gap-2.5">
-        <div className="relative">
+        <div data-tour="search" className="relative">
           <span className="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-ink-muted">
             <SearchIcon />
           </span>
@@ -303,7 +307,7 @@ export function InventoryPage() {
             className={`min-h-11 w-full appearance-none rounded-xl border border-line bg-surface pr-3 pl-11 text-base text-ink ${focusRing}`}
           />
         </div>
-        <div className="-mx-4 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none]">
+        <div data-tour="zones" className="-mx-4 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none]">
           {zoneFilters.map((filter) => (
             <FilterPill
               key={filter}
@@ -319,7 +323,7 @@ export function InventoryPage() {
           />
         </div>
         {hasStock && (
-          <div className="flex flex-wrap items-center justify-between gap-2">
+          <div data-tour="views" className="flex flex-wrap items-center justify-between gap-2">
             <ToggleGroup
               label={t('inventory.view.label')}
               value={viewMode === 'list' ? 'list' : `cards${columns}`}

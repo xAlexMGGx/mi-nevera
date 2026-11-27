@@ -590,6 +590,7 @@ export type Database = {
           notify_hour: number
           recipe_preferences: string
           timezone: string
+          tutorial_seen_at: string | null
           updated_at: string
         }
         Insert: {
@@ -603,6 +604,7 @@ export type Database = {
           notify_hour?: number
           recipe_preferences?: string
           timezone?: string
+          tutorial_seen_at?: string | null
           updated_at?: string
         }
         Update: {
@@ -616,6 +618,7 @@ export type Database = {
           notify_hour?: number
           recipe_preferences?: string
           timezone?: string
+          tutorial_seen_at?: string | null
           updated_at?: string
         }
         Relationships: [

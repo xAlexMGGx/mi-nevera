@@ -37,6 +37,21 @@ describe('profiles', () => {
     })
   })
 
+  it('el tutorial empieza sin ver, y cada persona lo apunta solo en su perfil', async () => {
+    const ana = await createUser(db, { display_name: 'Ana' })
+    const berta = await createUser(db, { display_name: 'Berta' })
+    const seenAt = async (id: string) => (await db.query<{ seen: string | null }>('select tutorial_seen_at::text as seen from public.profiles where id = $1', [id])).rows[0]!.seen
+    expect(await seenAt(ana)).toBeNull()
+
+    await asUser(db, ana, (tx) => tx.query('update public.profiles set tutorial_seen_at = now() where id = $1', [ana]))
+    expect(await seenAt(ana)).not.toBeNull()
+
+    // A otra persona no se le puede marcar: sus filas no se ven.
+    const { affectedRows } = await asUser(db, ana, (tx) => tx.query('update public.profiles set tutorial_seen_at = now() where id = $1', [berta]))
+    expect(affectedRows).toBe(0)
+    expect(await seenAt(berta)).toBeNull()
+  })
+
   it('un idioma o un nombre raros no impiden registrarse', async () => {
     const id = await createUser(db, { locale: 'fr', display_name: 'x'.repeat(200) })
     const profile = await profileOf(id)

@@ -14,11 +14,12 @@ import { Button, focusRing } from './ui'
 const addButton = 'mx-auto flex size-14 -translate-y-3 items-center justify-center rounded-full bg-brand text-on-brand shadow-lg'
 
 /** `badge.label` es el nombre completo para lectores de pantalla: "Compra, 3 pendientes". */
-function Tab({ to, icon, label, badge }: { to: string; icon: ReactNode; label: string; badge?: { count: number; label: string } }) {
+function Tab({ to, icon, label, badge, tour }: { to: string; icon: ReactNode; label: string; badge?: { count: number; label: string }; tour?: string }) {
   return (
     <NavLink
       to={to}
       end
+      data-tour={tour}
       aria-label={badge && badge.count > 0 ? badge.label : undefined}
       className={({ isActive }) =>
         `relative flex h-full flex-col items-center justify-center gap-0.5 text-xs font-medium ${isActive ? 'text-brand' : 'text-ink-muted'} ${focusRing}`
@@ -83,9 +84,10 @@ export function BottomNav() {
     <nav aria-label={t('nav.label')} className="safe-bottom safe-x fixed inset-x-0 bottom-0 z-20 border-t border-line bg-surface">
       <div className="mx-auto grid h-16 w-full max-w-xl grid-cols-5 items-center">
         <Tab to="/" icon={<ListIcon />} label={t('nav.inventory')} />
-        <Tab to="/alerts" icon={<BellIcon />} label={t('nav.alerts')} />
+        <Tab to="/alerts" icon={<BellIcon />} label={t('nav.alerts')} tour="tab-alerts" />
         <button
           type="button"
+          data-tour="add"
           aria-label={t('nav.add')}
           aria-haspopup="dialog"
           disabled={offline}
@@ -94,7 +96,7 @@ export function BottomNav() {
         >
           <PlusIcon />
         </button>
-        <Tab to="/shopping" icon={<CartIcon />} label={t('nav.shopping')} badge={{ count: pending, label: t('nav.shoppingPending', { count: pending }) }} />
+        <Tab to="/shopping" icon={<CartIcon />} label={t('nav.shopping')} badge={{ count: pending, label: t('nav.shoppingPending', { count: pending }) }} tour="tab-shopping" />
         <Tab to="/recipes" icon={<PotIcon />} label={t('nav.recipes')} />
       </div>
       {menuOpen && <AddMenu onClose={() => setMenuOpen(false)} />}

@@ -316,6 +316,84 @@
     "unblock": "Volver a sugerir",
     "unblockLabel": "Volver a sugerir {{title}}"
   },
+  "tutorial": {
+    "open": "Ver el tutorial",
+    "progress": "Paso {{current}} de {{total}}",
+    "next": "Siguiente",
+    "back": "Atrás",
+    "finish": "Terminar",
+    "skip": "Saltar",
+    "close": "Cerrar",
+    "steps": {
+      "welcome": {
+        "title": "Te enseño la app",
+        "body": "En un par de minutos verás todo lo que puedes hacer. Puedes saltarlo y volver a verlo cuando quieras con el botón ? de arriba."
+      },
+      "house": {
+        "title": "Tu casa",
+        "body": "Aquí ves en qué casa estás. Si tienes varias, por ejemplo la del pueblo, cambia de una a otra desde aquí. Para compartirla con tu familia, invítala en Ajustes → Casas."
+      },
+      "search": {
+        "title": "Busca lo que tienes",
+        "body": "Escribe cualquier producto: lo encuentra aunque falten tildes o haya alguna errata."
+      },
+      "zones": {
+        "title": "Frigo, congelador y despensa",
+        "body": "Filtra por dónde está cada cosa. «Restos» enseña los tápers con lo que ha sobrado de cocinar."
+      },
+      "views": {
+        "title": "Lista o tarjetas",
+        "body": "Aquí eliges ver tus productos en lista o en tarjetas con foto, y cómo ordenarlos: por fecha, por nombre o por categoría.",
+        "bodyEmpty": "Cuando tengas productos, aparecerá aquí una barra para verlos en lista o en tarjetas con foto, y para ordenarlos por fecha, por nombre o por categoría."
+      },
+      "product": {
+        "title": "Cada producto",
+        "body": "Verás cuánto queda y su fecha, con colores: rojo si ha caducado, ámbar si hay que revisarlo o caduca pronto. Pulsa −1 cuando gastes algo: se gasta primero lo que caduca antes. Tócalo para abrirlo, moverlo, congelarlo, cambiar fechas o hacerle una foto."
+      },
+      "add": {
+        "title": "Añadir",
+        "body": "Con ＋ añades a mano, escaneando el código de barras o haciendo una foto al ticket de la compra. La fecha de caducidad también se puede leer con la cámara."
+      },
+      "undo": {
+        "title": "Todo se puede deshacer",
+        "body": "Después de cada cambio sale un aviso con «Deshacer» durante unos segundos. Sin conexión puedes consultarlo todo, pero no cambiar nada."
+      },
+      "alerts": {
+        "title": "Avisos",
+        "body": "Lo caducado, lo que hay que revisar, lo que caduca pronto y lo abierto. En Ajustes → Avisos y notificaciones puedes recibir un aviso cada día en el móvil (en el iPhone, con la app añadida a la pantalla de inicio)."
+      },
+      "shopping": {
+        "title": "Lista de la compra",
+        "body": "Compartida con tu casa y al momento. Apunta lo que haga falta, con la cantidad si quieres: al escribir, te sugiere tus productos."
+      },
+      "shoppingTab": {
+        "title": "Lo que queda por comprar",
+        "body": "El número es lo pendiente. Toca una fila para tacharla. Cuando se acaba algo, la app te ofrece apuntarlo, y un ticket tacha solo lo que has comprado."
+      },
+      "recipes": {
+        "title": "Recetas con lo que tienes",
+        "body": "Elige qué recetas quieres: vaciar la nevera, equilibrado o inspiración libre. Si quieres, marca el tipo de plato, y pulsa Sugerir."
+      },
+      "recipeActions": {
+        "title": "Favoritas y «He cocinado esto»",
+        "body": "El corazón lleva a tus recetas favoritas. En cada receta puedes añadir lo que falta a la lista y, al cocinarla, descontar lo que has usado y guardar las sobras en un táper."
+      },
+      "settings": {
+        "title": "Ajustes",
+        "body": "Tus casas e invitaciones, los avisos, las preferencias de recetas, la guía de conservación, el historial de movimientos y tus datos."
+      },
+      "end": {
+        "title": "¡Listo!",
+        "body": "Vuelve a ver el tutorial cuando quieras con este botón. Empieza por la pantalla en la que estés."
+      }
+    },
+    "example": {
+      "name": "Leche semidesnatada",
+      "quantity": "2 bricks + 1 abierto (60 %)",
+      "date": "Pronto · en 2 días",
+      "minusOne": "−1"
+    }
+  },
   "shelfLife": {
     "chip": "Orientativo: {{period}}",
     "chipHint": "Tócalo para usarlo como fecha de aviso.",

@@ -18,7 +18,7 @@ export function HouseSwitcher() {
 
   return (
     <>
-      <h1 className="flex min-w-0 flex-1 px-1">
+      <h1 data-tour="house" className="flex min-w-0 flex-1 px-1">
         <button
           type="button"
           aria-haspopup="dialog"

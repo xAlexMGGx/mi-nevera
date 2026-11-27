@@ -437,5 +437,7 @@ npm run functions:deploy
 | Al pulsar **Sugerir**: "Algo ha fallado" | Falta subir `suggest-recipes`: ejecuta `npm run functions:deploy`. Si sigue fallando, en Supabase, **Edge Functions → suggest-recipes → Logs** dice por qué. |
 | "Las recetas con IA todavía no están configuradas" | Faltan los secretos de Anthropic del paso 13 (los mismos que para el ticket). |
 | Al pulsar **He cocinado esto** o el corazón: "Algo ha fallado" | Falta la migración de la Fase 7: ejecuta `npm run db:push` y después `npm run db:types`. |
+| El tutorial no sale la primera vez | Falta la migración de la Fase 9: ejecuta `npm run db:push` y después `npm run db:types`. Mientras tanto, se puede abrir con el botón **?**. Tampoco sale solo sin conexión. |
+| Quieres volver a ver el tutorial | Pulsa **?**, al lado del engranaje. Empieza por la pantalla en la que estés. |
 | Las recetas proponen cosas que no te gustan | Escríbelo en **Ajustes → Preferencias de recetas** ("no me gusta el cilantro"). Una receta concreta se quita con **No me la vuelvas a sugerir**. |
 | La app deja de responder tras días sin usarla | El plan gratuito pausa el proyecto tras una semana con poca actividad. Entra en Supabase y restáuralo: no se pierde ningún dato. |

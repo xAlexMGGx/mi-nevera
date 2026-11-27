@@ -19,6 +19,7 @@ import { splitShopping, type ShoppingItem } from '../domain/shopping'
 import { categoryIcons } from '../domain/types'
 import { useOffline } from '../lib/connectivity'
 import { errorKey } from '../lib/errors'
+import { HelpButton } from '../tutorial/HelpButton'
 
 interface Suggestion {
   key: string
@@ -91,7 +92,7 @@ function AddItemForm({ data, catalog, items }: { data: InventoryData | undefined
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-2">
+    <form data-tour="shopping-add" onSubmit={handleSubmit} className="flex flex-col gap-2">
       <div className="flex gap-2">
         <input
           aria-label={t('shopping.addLabel')}
@@ -287,9 +288,12 @@ export function ShoppingPage() {
       title={t('shopping.title')}
       heading={<HouseSwitcher />}
       action={
-        <Link to="/settings" aria-label={t('settings.open')} className={topBarIcon}>
-          <GearIcon />
-        </Link>
+        <>
+          <HelpButton />
+          <Link to="/settings" aria-label={t('settings.open')} className={topBarIcon}>
+            <GearIcon />
+          </Link>
+        </>
       }
       main={
         <>

@@ -75,7 +75,7 @@ Nombres orientativos; Claude Code puede ajustarlos manteniendo el significado. T
 
 ### 5.1 Usuarios y casas
 
-- **`profiles`**: `id` (= `auth.users.id`), `display_name`, `locale` (`es`|`en`), `timezone` (por defecto `Europe/Madrid`), `notify_enabled` (bool, def. true), `notify_hour` (def. 9), `notify_days_ahead` (def. 2), `recipe_preferences` (texto libre), `active_house_id`.
+- **`profiles`**: `id` (= `auth.users.id`), `display_name`, `locale` (`es`|`en`), `timezone` (por defecto `Europe/Madrid`), `notify_enabled` (bool, def. true), `notify_hour` (def. 9), `notify_days_ahead` (def. 2), `recipe_preferences` (texto libre), `active_house_id`, `tutorial_seen_at` (fase 9: cuándo vio o saltó el tutorial; vacío, aún no).
 - **`houses`**: `name`, `created_by`.
 - **`house_members`**: `house_id`, `user_id`, `role` (`owner`|`editor`), `joined_at`. PK compuesta.
 - **`house_invites`**: `house_id`, `code` (corto, legible: 8 caracteres sin los que se confunden, como `ABCD-EFGH`), `created_by`, `expires_at` (def. 7 días), `used_at`. Cada código sirve una vez. También se comparte como enlace (`#/join/CÓDIGO`).
@@ -185,7 +185,7 @@ Todas validan pertenencia a la casa, son atómicas, registran un `movement` y de
 
 ## 6. Navegación y pantallas
 
-**Cabecera:** selector de casa activa (nombre + desplegable) y engranaje de Ajustes. En la fase 9, un botón **"?"** al lado del engranaje abre el tutorial.
+**Cabecera:** selector de casa activa (nombre + desplegable), botón **"?"** del tutorial (fase 9) y engranaje de Ajustes. En Recetas, también el corazón de las favoritas.
 
 **Barra inferior:**
 1. **Inventario**
@@ -605,12 +605,26 @@ Cada fase termina con la app desplegada y funcionando. **No empezar la siguiente
 
 ### Fase 8 · Búsqueda semántica
 - §15, previa elección del proveedor de embeddings.
+- **Aplazada** por decisión del propietario (2026-11-27): se pasó directamente a la fase 9. Si algún día se hace, el tutorial tendrá que explicarla.
 
 ### Fase 9 · Tutorial
 - Añadida por el propietario el 2026-11-15. Va al final porque explica todas las funcionalidades, también las de las fases 6 a 8.
 - La primera vez que alguien entra en la app, un tutorial le enseña la app y sus funcionalidades.
 - Se puede volver a ver en cualquier momento con un botón **"?"** en la cabecera, al lado del engranaje de Ajustes.
-- Detalles (pasos, formato, si se puede saltar, cómo se recuerda que ya se vio) por definir con el propietario antes de empezar la fase.
+- **Acordado con el propietario (2026-11-27):**
+  - **Formato:** recorrido por la app real. Va pasando por las pantallas de verdad y resalta cada botón con un globo de texto. Lo que necesita productos (el −1, el detalle) se explica con un ejemplo dentro del globo.
+  - **Quién lo ve:** cada persona una vez, también quienes ya usaban la app. Se apunta en su perfil (`tutorial_seen_at`), así que no vuelve a salir en otro móvil.
+  - **Botón "?":** empieza por la pantalla en la que se está y sigue con las demás. Se puede cerrar en cualquier momento.
+  - **Saltar:** en cada paso. Cuenta como visto y no vuelve a salir solo.
+
+**Cómo quedó (fase 9):**
+- **15 pasos:** bienvenida; en Inventario, la casa, el buscador, las zonas y Restos, la barra de vistas, cada producto (con ejemplo), el ＋ y Deshacer (con ejemplo); Avisos; en Compra, el formulario y la pestaña con su número; en Recetas, el deslizador y el corazón; Ajustes; y el final, que señala el botón "?".
+- Cada paso abre su pantalla y oscurece todo menos lo que explica, con un borde de color. El globo va debajo o encima, donde quepa. Sin nada que señalar, va en el centro.
+- Con la nevera vacía no hay barra de vistas: el globo sale en el centro y dice que aparecerá cuando haya productos.
+- Botones: Atrás, Siguiente (Terminar en el último) y Saltar (Cerrar si se abrió con "?"). Escape también lo cierra. Mientras está abierto, lo de detrás no se puede tocar.
+- **La primera vez** sale solo al entrar con una casa en una pantalla principal (no a mitad de un ticket) y con conexión, para poder apuntarlo. Si se cierra la app a medias, vuelve a salir la próxima vez.
+- **Con "?"** no hay bienvenida: 14 pasos, empezando por la pantalla actual. Al cerrarlo se vuelve a la pantalla desde la que se abrió.
+- El botón "?" está en Inventario, Avisos, Compra y Recetas, al lado del engranaje.
 
 ---
 
@@ -638,11 +652,18 @@ Cada fase termina con la app desplegada y funcionando. **No empezar la siguiente
 
 ## Estado
 
-**Fase actual:** 7 · Recetas. Código terminado, pendiente de aplicar la migración, subir la Edge Function `suggest-recipes`, publicar y confirmar en el iPhone.
+**Fase actual:** 9 · Tutorial. Código terminado, pendiente de aplicar la migración, publicar y confirmar en el iPhone. La fase 8 (búsqueda semántica) queda aplazada por decisión del propietario.
 
 ### Hecho
 
-**Fase 7 · Recetas**
+**Fase 9 · Tutorial**
+
+- Recorrido de 15 pasos por las pantallas reales, con el elemento resaltado y ejemplos para lo que necesita productos (§17).
+- Sale solo una vez por persona (apuntado en el perfil, también para quien ya usaba la app). Se puede saltar en cada paso.
+- Botón "?" junto al engranaje en Inventario, Avisos, Compra y Recetas: empieza por esa pantalla.
+- Tests: el perfil lo apunta solo para su dueño, contra Postgres real; el orden de los pasos con y sin "?". Recorrido en el navegador: sale solo, no deja tocar lo de detrás, cada paso en su pantalla con el globo dentro de la pantalla y sin tapar lo resaltado, Atrás, el ejemplo, Terminar y Saltar lo apuntan, no vuelve a salir, "?" desde Recetas y desde Compra, Escape, vuelta a la pantalla de origen, cerrar la app a medias, la barra de vistas con productos y en modo oscuro.
+
+**Fase 7 · Recetas (confirmada)**
 
 - Pestaña Recetas con el aviso, deslizador de 3 modos, tipo de plato, texto libre, personas y tiempo máximo (§14).
 - Edge Function `suggest-recipes` con Claude: inventario sin lo caducado y ordenado por fecha, preferencias, favoritas y bloqueadas; respuesta validada con Zod, emparejada con los productos de la casa y sin las bloqueadas. Límite de 20 al día por persona.
@@ -741,10 +762,9 @@ Segunda parte, tras la primera prueba del propietario:
 ### Pendiente
 
 - **Revisión del propietario:** comprobar el contenido de conservación con sus fuentes (`src/content/conservation/SOURCES.md`) y poner `reviewed: true` en `review.json`. Faltan los lácteos abiertos, sin fuente accesible.
-- **Fase 7:** aplicar la migración (`npm run db:push`), subir las funciones (`npm run functions:deploy`, ahora incluye `suggest-recipes`), publicar y comprobar en el iPhone. Usa los mismos secretos de Anthropic que el ticket; no hay secretos nuevos.
+- **Fase 9:** aplicar la migración (`npm run db:push` y `npm run db:types`), publicar y comprobar en el iPhone. No hay funciones ni secretos nuevos.
 - **Fotos sin usar:** una foto propia que ya no usa ningún lote ni producto se queda en Storage, aunque nadie más que quien la subió puede verla. No se borra al quitarla, porque un lote dividido o movido comparte la misma foto. Si algún día ocupa demasiado, se puede añadir un limpiador.
-- **Fase 8 · Búsqueda semántica:** sin empezar, a la espera de confirmación del propietario. Antes hay que elegir el proveedor de embeddings (§15).
-- **Fase 9 · Tutorial:** en el backlog (§17). Antes de empezarla, acordar con el propietario los detalles.
+- **Fase 8 · Búsqueda semántica:** aplazada por decisión del propietario. Si se retoma, antes hay que elegir el proveedor de embeddings (§15) y añadir su paso al tutorial.
 
 ### Decisiones tomadas (2026-11-09)
 
@@ -825,6 +845,16 @@ Ya incorporadas en las secciones correspondientes del SPEC, salvo las que solo a
 - **El ticket tacha, no borra:** lo comprado queda tachado para revisarlo, y se borra con "Borrar comprados". Añadir a mano o por código no tacha nada: solo el ticket confirma que se ha comprado.
 - **La marca de la lista es del elemento:** al apuntarlo se copia la marca preferida del producto, y cambiarla en la lista no cambia la del producto.
 - **El aviso al acabarse algo** dura 8 segundos en vez de 5, para dar tiempo a decidir. El botón dice "A la lista" y no "Añadir", para no confundirlo con el botón de los formularios de alta, que puede estar en pantalla a la vez.
+
+**Fase 9** (formato, quién lo ve, el botón "?" y Saltar, decididos con el propietario el 2026-11-27)
+
+- **No sale a mitad de algo:** solo en Inventario, Avisos, Compra o Recetas. Así no interrumpe un ticket ni un alta.
+- **Sin conexión no sale solo**, porque no se podría apuntar que se vio y volvería a salir. Con "?" sí se puede ver sin conexión.
+- **Se apunta al terminarlo o saltarlo**, no al empezar: si se cierra la app a medias, vuelve a salir.
+- **Un ejemplo en vez de un producto de verdad** para el −1 y Deshacer, porque la primera vez la nevera está vacía y el tutorial no debe tocar el inventario.
+- **El paso de la barra de vistas cambia de texto** según haya productos o no.
+- **Al cerrarlo se vuelve a donde se estaba.** Por ejemplo, si se cierra en Ajustes un tutorial abierto desde Compra, se vuelve a Compra.
+- **El diálogo es modal** (`<dialog>`): el lector de pantalla lee el paso, el foco va al botón principal y lo de detrás queda inactivo.
 
 **Fase 7** (decididas con el propietario el 2026-11-17: favoritas personales en todas sus casas y nada de básicos supuestos)
 

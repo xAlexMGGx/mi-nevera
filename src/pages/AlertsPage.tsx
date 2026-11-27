@@ -15,6 +15,7 @@ import { daysBetween } from '../domain/dates'
 import { productIcon, productName, type Zone } from '../domain/inventory'
 import { formatPercent, formatQuantity } from '../domain/quantity'
 import { supabase } from '../lib/supabase'
+import { HelpButton } from '../tutorial/HelpButton'
 import { ConsumeAmountSheet, DiscardSheet } from './product/sheets'
 
 type SheetState = { type: 'consume'; item: AlertItem } | { type: 'discard'; item: AlertItem }
@@ -166,9 +167,12 @@ export function AlertsPage() {
       title={t('alerts.title')}
       heading={<HouseSwitcher />}
       action={
-        <Link to="/settings" aria-label={t('settings.open')} className={topBarIcon}>
-          <GearIcon />
-        </Link>
+        <>
+          <HelpButton />
+          <Link to="/settings" aria-label={t('settings.open')} className={topBarIcon}>
+            <GearIcon />
+          </Link>
+        </>
       }
       main={renderSections()}
     />

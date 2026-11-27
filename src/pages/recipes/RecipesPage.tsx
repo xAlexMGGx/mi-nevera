@@ -15,6 +15,7 @@ import { loadRequest, loadSuggestions, recipeErrorKey, saveRequest, saveSuggesti
 import { recipeFilters, recipeModes, type KitchenRecipe, type RecipeMode, type RecipeRequest } from '../../domain/recipes'
 import { useOffline } from '../../lib/connectivity'
 import { errorKey } from '../../lib/errors'
+import { HelpButton } from '../../tutorial/HelpButton'
 import { RecipeCard } from './RecipeCard'
 
 const servingOptions = [1, 2, 3, 4, 5, 6, 8]
@@ -27,7 +28,7 @@ function ModeSlider({ value, onChange }: { value: RecipeMode; onChange: (mode: R
   const index = recipeModes.indexOf(value)
 
   return (
-    <div className="flex flex-col gap-1.5">
+    <div data-tour="recipes-mode" className="flex flex-col gap-1.5">
       <label htmlFor={id} className="text-sm font-medium">
         {t('recipes.mode')}
       </label>
@@ -227,9 +228,10 @@ export function RecipesPage() {
       heading={<HouseSwitcher />}
       action={
         <>
-          <Link to="/recipes/favorites" aria-label={t('recipes.favorites')} className={topBarIcon}>
+          <Link to="/recipes/favorites" data-tour="recipes-favorites" aria-label={t('recipes.favorites')} className={topBarIcon}>
             <HeartIcon />
           </Link>
+          <HelpButton />
           <Link to="/settings" aria-label={t('settings.open')} className={topBarIcon}>
             <GearIcon />
           </Link>

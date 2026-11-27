@@ -120,3 +120,22 @@ dialog.camera {
 dialog.camera::backdrop {
   background: #000;
 }
+
+/* Tutorial: a pantalla completa y transparente; oscurece el hueco alrededor de lo que se explica. */
+dialog.tour {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  width: 100%;
+  max-width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  background: transparent;
+  color: var(--ink);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+dialog.tour::backdrop {
+  background: transparent;
+}

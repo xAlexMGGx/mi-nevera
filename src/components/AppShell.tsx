@@ -4,6 +4,7 @@ import { useRealtimeSync } from '../data/realtime'
 import { readPendingInvite } from '../lib/pendingInvite'
 import { WelcomePage } from '../pages/WelcomePage'
 import { useProfile, useProfileLocale } from '../profile/useProfile'
+import { TourProvider } from '../tutorial/Tour'
 import { BottomNav } from './BottomNav'
 import { FullScreenLoader, LoadError } from './ui'
 
@@ -22,7 +23,10 @@ export function RequireHouse() {
   if (!profile.data.active_house_id) return <WelcomePage />
   return (
     <ActiveHouseContext value={profile.data.active_house_id}>
-      <Outlet />
+      {/* El tutorial va por varias pantallas: vive por encima de todas ellas. */}
+      <TourProvider>
+        <Outlet />
+      </TourProvider>
     </ActiveHouseContext>
   )
 }
